@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon planning sport</title>
-<meta name="claude:search" content="Planning sportif hebdomadaire en cinq volets : semaine, objectifs, progrès, chrono et réglages. La semaine est dessinée comme une piste à sept couloirs, un par jour. On y saisit et coche ses séances de course, vélo, natation, muscu ou crossfit ; la page repère les habitudes et propose de les refaire. Avec bilan, courbe de condition, records, allures cibles, plan de préparation, matériel et import Garmin. Aussi appelé carnet d'entraînement, training log.">
+<meta name="claude:search" content="Planning sportif hebdomadaire en cinq volets : semaine, objectifs, progrès, outils et réglages. Calculateur d'allure au kilomètre avec temps de passage. La semaine est dessinée comme une piste à sept couloirs, un par jour. On y saisit et coche ses séances de course, vélo, natation, muscu ou crossfit ; la page repère les habitudes et propose de les refaire. Avec bilan, courbe de condition, records, allures cibles, plan de préparation, matériel et import Garmin. Aussi appelé carnet d'entraînement, training log.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://intervals.icu; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Planning sport"><meta name="theme-color" content="#b5361f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -34,6 +34,13 @@ button:disabled{opacity:.5;cursor:default}
 .cp{display:inline-block;font-size:14px;font-weight:600;margin-top:2px}.s[draggable=true]{cursor:grab}.day.over{box-shadow:inset 0 0 0 3px #fff}
 #dj{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}#dj button{padding:4px 0;font-size:14px;line-height:1.2}#dj button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lp{display:block;color:var(--soft);font-size:14px;margin:-2px 0 8px}.lp:empty{display:none}
+.sub,.seg{display:flex;gap:4px;background:var(--line);padding:4px;border-radius:10px}.sub button,.seg button{flex:1;border:0;background:none;border-radius:7px;padding:6px 8px;color:var(--ink);min-height:44px}.sub button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0003}
+.sub{max-width:620px}.seg{max-width:440px;margin-top:10px}.sp{display:grid;gap:20px}.sp[hidden]{display:none}
+.hero{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:12px}.hero .n{font-size:clamp(60px,12vw,92px);color:var(--blue);line-height:.9}.hero>div:nth-child(2){flex:1 1 200px}.hero strong{font-size:20px;display:block;overflow-wrap:anywhere}.hero .bar{margin-top:8px;max-width:320px}.hero .bar i{background:var(--blue)}
+.go2{display:grid;grid-template-columns:110px minmax(0,1fr) 56px;gap:12px;align-items:center;padding-block:7px}.go2 .bar{margin:0}.go2 span:last-child{text-align:right;font-weight:600}
+#rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}#rec h3{margin-top:0!important}
+#ko .big{display:flex;flex-wrap:wrap;gap:8px 32px;margin-block:18px}#ko .big .n{font-size:clamp(44px,9vw,64px);color:var(--blue);line-height:1}#ko .big small{display:block;color:var(--soft);font-size:15px}
+.pas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0 24px}.pas div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-block:8px}.pas b{font-variant-numeric:tabular-nums}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .topb{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
 .topb .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -90,18 +97,26 @@ button:disabled{opacity:.5;cursor:default}
 #fo{margin:0;flex:1 1 280px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}#fo button{padding-inline:9px;font-size:15px}#fo button{color:var(--ink);border-color:var(--line);background:var(--card)}#fo button[aria-pressed=true],#fo button.yes{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1d29)}
 #empty{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:0}
 #st:empty{display:none}
+#forme{display:block!important}#forme h2{font-size:26px}.fh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.fh button{font-weight:500}
+#fo.q{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px!important;margin-top:14px!important;align-items:start}#fo.q fieldset+fieldset{border-left:1px solid var(--line);padding-left:32px}
+#fo.q .seg{max-width:none;margin:0;gap:3px}#fo.q .seg button{background:none;border:0;padding:6px 2px;font-weight:500;color:var(--ink)}#fo.q .seg button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0d1d29);font-weight:600}#fo.q legend{font-size:16px}#fo.q>button{grid-column:1/-1;justify-self:start}
+@media(max-width:760px){#fo.q{grid-template-columns:minmax(0,1fr);gap:14px!important}#fo.q fieldset+fieldset{border-left:0;padding-left:0}}
+#fo.q legend{float:none}
+.s b,.g b{hyphens:auto}.g .row{gap:4px}.g button:not(.yes){padding:4px 0;font-size:14px}
+.cap{font-weight:600;font-size:15px;margin-bottom:-4px}.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px}.cs .seg{max-width:none}#ko h3{font-size:20px;margin-bottom:10px}
+@media(max-width:360px){.sub button{font-size:14px;padding-inline:2px}.sub{gap:1px;padding:3px}}
 @media(max-width:480px){.dh span{font-size:14px}}
 .pane #empty,.pane #forme{margin-top:24px}
 </style>
-<header class="topb"><div class="in"><strong>Mon planning sport</strong><nav id="nav" aria-label="Volets"><a href="#semaine" id="t-semaine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Semaine</span></a><a href="#objectifs" id="t-objectifs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg><span>Objectifs</span></a><a href="#progres" id="t-progres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><span>Progrès</span></a><a href="#chrono" id="t-chrono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9M9.5 3h5"/></svg><span>Chrono</span></a><a href="#reglages" id="t-reglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg><span>Réglages</span></a></nav></div></header>
+<header class="topb"><div class="in"><strong>Mon planning sport</strong><nav id="nav" aria-label="Volets"><a href="#semaine" id="t-semaine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Semaine</span></a><a href="#objectifs" id="t-objectifs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg><span>Objectifs</span></a><a href="#progres" id="t-progres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><span>Progrès</span></a><a href="#outils" id="t-outils"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9M9.5 3h5"/></svg><span>Outils</span></a><a href="#reglages" id="t-reglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg><span>Réglages</span></a></nav></div></header>
 <main>
 <div class="pane" id="p-semaine"><div class="in">
  <div class="head"><div><h1 id="ti">Ma semaine</h1><p id="sum">&nbsp;</p><p id="nx" hidden></p></div>
  <div class="row"><button id="prev" data-a="nav" data-v="-7" aria-label="Semaine précédente">←</button><button id="today" data-a="nav" data-v="0">Cette semaine</button><button id="next" data-a="nav" data-v="7" aria-label="Semaine suivante">→</button><button class="go" id="all" data-a="all" hidden></button></div></div>
  <p id="st" role="status">Chargement de tes séances…</p>
- <div id="empty" hidden><h2>Ta semaine est vide</h2><p>Ajoute ta première séance, ou pars de tes trois courses : lundi tranquille, jeudi fractionné, dimanche sortie longue. Tu compléteras les durées après.</p><button class="go" id="seed" data-a="seed">Proposer ces trois courses chaque semaine</button></div>
+ <div id="empty" hidden><h2>Ta semaine est vide</h2><p>Ajoute ta première séance, ou pars d'une base course : endurance fondamentale le lundi, fractionné le jeudi, sortie longue le dimanche. Tu ajusteras ensuite les durées.</p><button class="go" id="seed" data-a="seed">Utiliser cette semaine type</button></div>
  <div class="lanes" id="lanes"></div>
- <section class="box" id="forme" aria-labelledby="foh"><h2 id="foh">Forme du jour</h2><div id="fo"></div></section>
+ <section class="box" id="forme" aria-labelledby="foh"><div class="fh"><h2 id="foh">État de forme</h2><div id="fz"></div></div><div id="fo"></div></section>
  <div id="warn"></div>
  <section class="box"><h2>Volume de la semaine</h2><p>Plein : fait. Clair : encore prévu.</p><div id="vol"></div></section>
 </div></div>
@@ -147,43 +162,41 @@ ol{padding-left:20px;margin:0 0 14px}
 ::file-selector-button{font:inherit;font-weight:600;border:0;border-radius:4px;background:var(--line);color:var(--ink);padding:4px 10px;margin-right:10px}
 details{border-top:1px solid var(--line);padding-top:6px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--blue)}summary::after{content:"+";margin-left:8px;font-size:20px}details[open] summary::after{content:"−"}details>*+*{margin-top:12px}details label{display:block}
 </style>
-<div class="pane" id="p-objectifs" hidden><h1 class="vh">Objectifs</h1><div class="in"><div class="two">
- <section class="box"><h2>Séances par semaine</h2><p id="ser">Choisis un nombre de séances par semaine et par sport.</p><div id="gl"></div>
-</section>
- <section class="box"><h2>Mes échéances</h2><p>Course, triathlon, compétition : « Préparer » planifie tes sorties longues jusqu'au jour J.</p><div id="evs"></div>
-  <form id="ef" novalidate><label for="en">Course, triathlon, compétition…<input id="en" maxlength="60" autocomplete="off"></label><label for="ed">Date<input id="ed" type="date"></label><button type="submit">Ajouter</button></form><p class="err" id="ee" role="alert" hidden></p></section></div>
- <section class="box" id="allures"><h2>Allures cibles</h2><p>Donne un temps récent, couru à fond. Les allures s'affichent aussi quand tu crées une séance de course.</p>
-  <form class="mf" id="af" novalidate><label for="ad">Distance<select id="ad"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="21.0975">Semi</option><option value="42.195">Marathon</option></select></label><label for="at">Temps (min:s ou h:min:s)<input id="at" autocomplete="off" placeholder="50:00"></label><button type="submit">Calculer</button></form><p class="err" id="ae" role="alert" hidden></p><div id="al2" style="margin-top:16px"></div></section>
+<div class="pane" id="p-objectifs" hidden><h1 class="vh">Objectifs</h1><div class="in">
+ <section class="box"><h2>Prochaine compétition</h2><div id="evs"></div><details id="dev"><summary>Ajouter une compétition</summary><form id="ef" novalidate><label for="en">Nom de l'épreuve<input id="en" maxlength="60" autocomplete="off"></label><label for="ed">Date<input id="ed" type="date"></label><button type="submit">Ajouter</button></form><p class="err" id="ee" role="alert" hidden></p></details></section>
+ <section class="box"><h2>Objectif de la semaine</h2><p id="ser"></p><div id="gv"></div><details id="dgl"><summary>Régler mes objectifs</summary><div id="gl"></div></details></section>
 </div></div>
 <div class="pane" id="p-progres" hidden><h1 class="vh">Progrès</h1><div class="in">
- <section class="box" id="bilan"><div class="head"><h2 id="bih">Bilan</h2><div class="row"><button id="bi-m" data-a="bil" data-v="m">Mois</button><button id="bi-y" data-a="bil" data-v="y">Année</button></div></div><div id="bi"></div></section>
- <div class="two">
- <div style="display:grid;gap:20px"><section class="box" id="cond"><h2>Condition et fatigue</h2><p id="cot"></p><svg id="cf" role="img" aria-label="Évolution de la condition et de la fatigue"></svg></section><section class="box"><h2>Temps fait, 8 semaines</h2><div class="wk" id="wk"></div></section>
- <section class="box" id="carnet"><h2>Carnet de muscu</h2><p>Remplis séries, répétitions et charges dans la séance : la courbe suit ta charge max, exercice par exercice.</p><label for="cx" id="cxl">Exercice<select id="cx"></select></label><svg id="cv" role="img" aria-label="Charge maximale par séance"></svg><p id="ct"></p></section></div>
- <section class="box" id="records"><h2>Records</h2><p>Calculés sur tes séances cochées « faites ». En muscu et crossfit, c'est la charge max par exercice.</p><div id="rec"></div></section>
-</div></div></div>
-<div class="pane" id="p-chrono" hidden><h1 class="vh">Chrono</h1><div class="in"><section class="chr" id="chr"><div class="in">
+ <div class="sub" role="group" aria-label="Progrès"><button data-sb="pr-syn">Synthèse</button><button data-sb="pr-cha">Charge</button><button data-sb="pr-rec">Records</button><button data-sb="pr-for">Force</button></div>
+ <div data-sp="pr-syn" hidden class="sp"><section class="box" id="bilan"><div class="head"><h2 id="bih">Bilan</h2><div class="row"><button id="bi-m" data-a="bil" data-v="m">Mois</button><button id="bi-y" data-a="bil" data-v="y">Année</button></div></div><div id="bi"></div></section><section class="box"><h2>Volume hebdomadaire</h2><p>Temps d'entraînement réalisé sur 8 semaines.</p><div class="wk" id="wk"></div></section></div><div data-sp="pr-cha" hidden class="sp"><section class="box" id="cond"><h2>Charge d'entraînement</h2><p id="cot"></p><svg id="cf" role="img" aria-label="Évolution de la condition et de la fatigue"></svg></section></div><div data-sp="pr-rec" hidden class="sp"><section class="box" id="records"><h2>Records</h2><p>Calculés sur tes séances cochées « faites ». En muscu et crossfit, c'est la charge max par exercice.</p><div id="rec"></div></section></div><div data-sp="pr-for" hidden class="sp"><section class="box" id="carnet"><h2>Progression en force</h2><p>Charge max par séance, exercice par exercice.</p><label for="cx" id="cxl">Exercice<select id="cx"></select></label><svg id="cv" role="img" aria-label="Charge maximale par séance"></svg><p id="ct"></p></section></div>
+</div></div>
+<div class="pane" id="p-outils" hidden><h1 class="vh">Outils</h1><div class="in">
+ <div class="sub" role="group" aria-label="Outils"><button data-sb="ou-cal">Allure</button><button data-sb="ou-zon">Zones</button><button data-sb="ou-chr">Chrono</button></div>
+ <div data-sp="ou-cal" hidden class="sp"><section class="box" id="calc"><h2>Calculateur d'allure</h2><p>Choisis ce que tu cherches, remplis les deux autres.</p>
+ <div class="cs"><div><p class="cap">Sport</p><div class="seg" id="csp" role="group" aria-label="Sport"><button data-v="course">Course</button><button data-v="velo">Vélo</button><button data-v="natation">Natation</button></div></div><div><p class="cap">Je cherche</p><div class="seg" id="cwh" role="group" aria-label="Je cherche"><button data-v="a">Allure</button><button data-v="t">Temps</button><button data-v="d">Distance</button></div></div></div>
+ <div class="f3" style="margin-top:16px"><label for="kd" id="kdl"><span id="kdt">Distance (km)</span><input id="kd" inputmode="decimal" autocomplete="off" value="10"></label><label for="kt" id="ktl">Temps (min:s ou h:min:s)<input id="kt" autocomplete="off" value="50:00"></label><label for="ka" id="kal"><span id="kat">Allure (min:s au km)</span><input id="ka" autocomplete="off" value="5:00"></label></div>
+ <div class="row" id="kp" style="margin-top:10px"></div><div id="ko" aria-live="polite"></div></section></div><div data-sp="ou-zon" hidden class="sp"><section class="box" id="allures"><h2>Zones d'allure</h2><p>À partir d'un chrono récent en course ou en test. Les allures cibles s'affichent aussi dans tes séances.</p>
+  <form class="mf" id="af" novalidate><label for="ad">Distance<select id="ad"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="21.0975">Semi</option><option value="42.195">Marathon</option></select></label><label for="at">Temps (min:s ou h:min:s)<input id="at" autocomplete="off" placeholder="50:00"></label><button type="submit">Calculer</button></form><p class="err" id="ae" role="alert" hidden></p><div id="al2" style="margin-top:16px"></div></section></div><div data-sp="ou-chr" hidden class="sp"><section class="chr" id="chr"><div class="in">
  <div><h2>Chrono</h2><p>Pour les intervalles, le crossfit et les récups en muscu. Un bip à chaque changement.</p><div class="row" id="tp"></div>
   <div class="f3"><label for="tw">Effort (s)<input id="tw" inputmode="numeric" value="30"></label><label for="tr">Récup (s)<input id="tr" inputmode="numeric" value="30"></label><label for="tn">Tours<input id="tn" inputmode="numeric" value="10"></label></div></div>
  <div><p id="cp">Prêt</p><div class="n" id="cl">0:30</div><div class="row" style="justify-content:center;margin-top:14px"><button id="tg">Démarrer</button><button id="tz">Remettre à zéro</button></div></div>
-</div></section></div></div>
+</div></section></div>
+</div></div>
 <div class="pane" id="p-reglages" hidden><h1 class="vh">Réglages</h1><div class="in">
- <section class="box"><h2>Tes habitudes repérées</h2><p>Une séance faite au moins deux fois en quatre semaines, le même jour, t'est proposée. Les cases montrent les six dernières semaines, la plus récente à droite.</p><div id="hab"></div></section>
- <div class="two"><section class="box" id="materiel"><h2>Matériel</h2><p>Les kilomètres s'ajoutent quand une séance est cochée. L'app te prévient à 90 % de la limite que tu fixes.</p><div id="ml"></div>
-  <form class="mf" id="mf" novalidate><label for="mn">Nom<input id="mn" maxlength="50" autocomplete="off"></label><label for="ms">Pour<select id="ms"><option value="course">Course à pied</option><option value="velo">Vélo</option></select></label><label for="mk">Km déjà faits<input id="mk" inputmode="numeric" autocomplete="off"></label><label for="mx">Me prévenir vers (km)<input id="mx" inputmode="numeric" autocomplete="off"></label><button type="submit">Ajouter</button></form><p class="err" id="me" role="alert" hidden></p></section><section class="box" id="garmin"><h2>Importer depuis Garmin</h2><p>Tes temps, distances, dénivelés et fréquences cardiaques arrivent dans le planning, les records et les habitudes.</p>
-  <ol><li>Sur un ordinateur, ouvre Garmin Connect et va dans la liste de toutes tes activités.</li><li>Fais défiler jusqu'à la date voulue, puis clique sur « Exporter au format CSV ».</li><li>Choisis le fichier ici. Tu peux refaire l'import quand tu veux, sans doublon.</li></ol>
-  <div class="f3"><label for="gp">Période<select id="gp"><option value="92">3 derniers mois</option><option value="366">12 derniers mois</option><option value="99999">Tout le fichier</option></select></label><label for="gf">Fichier CSV<input id="gf" type="file" accept=".csv,text/csv"></label></div>
-  <p id="gs" role="status" style="margin-top:12px"></p><button class="go" id="gi" hidden></button><div id="imp"></div></section></div>
- <section class="box" id="auto"><h2>Synchro Garmin automatique</h2><div id="aoff"><p class="hint">À chaque ouverture, l'app récupère tes nouvelles séances. Elle passe par Intervals.icu, un service gratuit relié à Garmin Connect.</p>
+ <div class="sub" role="group" aria-label="Réglages"><button data-sb="re-gar">Garmin</button><button data-sb="re-sem">Routine</button><button data-sb="re-mat">Matériel</button><button data-sb="re-don">Données</button></div>
+ <div data-sp="re-gar" hidden class="sp"><section class="box" id="auto"><h2>Synchro Garmin automatique</h2><div id="aoff"><p class="hint">À chaque ouverture, l'app récupère tes nouvelles séances. Elle passe par Intervals.icu, un service gratuit relié à Garmin Connect.</p>
   <ol style="margin-top:12px"><li>Crée un compte sur <a href="https://intervals.icu" target="_blank" rel="noopener">intervals.icu</a>.</li><li>Dans ses réglages, relie Garmin Connect et récupère ton historique.</li><li>Tout en bas des réglages, dans « Developer Settings », crée une clé d'API et colle-la ici.</li></ol>
   <form class="mf" id="kf" novalidate><label for="ik">Clé d'API Intervals.icu<input id="ik" type="password" autocomplete="off"></label><label for="ip">Première récupération<select id="ip"><option value="92">3 derniers mois</option><option value="366">12 derniers mois</option></select></label><button class="go" type="submit">Connecter</button></form>
   <p class="hint" style="margin-top:10px">La clé reste dans ce navigateur. Elle n'est ni dans la sauvegarde, ni sur GitHub.</p></div>
   <div id="aon" hidden><div class="row"><button class="go" id="sy">Synchroniser maintenant</button><button id="sx">Déconnecter</button></div></div><p id="ss" role="status" style="margin-top:12px"></p>
-  <p id="acl" hidden>La synchro automatique marche dans la version GitHub de l'app. Ici, utilise l'import par fichier.</p></section>
- <section class="box" id="sauv"><h2>Sauvegarde et transfert</h2><p>Pour garder une copie de tes données ou les passer sur un autre appareil : copie ici, puis colle là-bas. Restaurer ajoute les séances sans effacer les autres.</p>
+  <p id="acl" hidden>La synchro automatique marche dans la version GitHub de l'app. Ici, utilise l'import par fichier.</p></section><section class="box" id="garmin"><h2>Importer un fichier CSV</h2><p>Tes temps, distances, dénivelés et fréquences cardiaques arrivent dans le planning, les records et les habitudes.</p>
+  <ol><li>Sur un ordinateur, ouvre Garmin Connect et va dans la liste de toutes tes activités.</li><li>Fais défiler jusqu'à la date voulue, puis clique sur « Exporter au format CSV ».</li><li>Choisis le fichier ici. Tu peux refaire l'import quand tu veux, sans doublon.</li></ol>
+  <div class="f3"><label for="gp">Période<select id="gp"><option value="92">3 derniers mois</option><option value="366">12 derniers mois</option><option value="99999">Tout le fichier</option></select></label><label for="gf">Fichier CSV<input id="gf" type="file" accept=".csv,text/csv"></label></div>
+  <p id="gs" role="status" style="margin-top:12px"></p><button class="go" id="gi" hidden></button><div id="imp"></div></section></div><div data-sp="re-sem" hidden class="sp"><section class="box"><h2>Séances récurrentes</h2><p>Une séance réalisée au moins deux fois en quatre semaines, le même jour, est proposée automatiquement. Les cases montrent tes six dernières semaines.</p><div id="hab"></div></section></div><div data-sp="re-mat" hidden class="sp"><section class="box" id="materiel"><h2>Matériel</h2><p>Les kilomètres s'ajoutent quand une séance est cochée. L'app te prévient à 90 % de la limite que tu fixes.</p><div id="ml"></div>
+  <form class="mf" id="mf" novalidate><label for="mn">Nom<input id="mn" maxlength="50" autocomplete="off"></label><label for="ms">Pour<select id="ms"><option value="course">Course à pied</option><option value="velo">Vélo</option></select></label><label for="mk">Km déjà faits<input id="mk" inputmode="numeric" autocomplete="off"></label><label for="mx">Me prévenir vers (km)<input id="mx" inputmode="numeric" autocomplete="off"></label><button type="submit">Ajouter</button></form><p class="err" id="me" role="alert" hidden></p></section></div><div data-sp="re-don" hidden class="sp"><section class="box" id="sauv"><h2>Sauvegarde et transfert</h2><p>Pour garder une copie de tes données ou les passer sur un autre appareil : copie ici, puis colle là-bas. Restaurer ajoute les séances sans effacer les autres.</p>
   <div class="row"><button id="bc">Copier mes données</button><button id="bd" hidden>Télécharger un fichier</button></div>
   <label for="bx" style="display:block;margin-top:14px">Données à restaurer<textarea id="bx" spellcheck="false" placeholder="Colle ici le texte copié"></textarea></label>
-  <div class="row" style="margin-top:10px"><button id="br">Restaurer</button><label for="bf" id="bfl">ou choisis un fichier<input id="bf" type="file" accept=".json,application/json"></label></div><p id="bs" role="status" style="margin-top:10px"></p></section>
+  <div class="row" style="margin-top:10px"><button id="br">Restaurer</button><label for="bf" id="bfl">ou choisis un fichier<input id="bf" type="file" accept=".json,application/json"></label></div><p id="bs" role="status" style="margin-top:10px"></p></section></div>
 </div></div>
 </main>
 
@@ -227,8 +240,8 @@ textarea{min-height:84px;resize:vertical}
  <p class="err" id="er" role="alert" hidden></p>
  <div class="row act"><button class="go" id="ok" type="submit">Enregistrer</button><button id="re" type="button">Refaire dans 7 jours</button><button id="su" type="button">Supprimer</button><button id="an" type="button">Annuler</button></div>
 </form></dialog>
-<dialog id="pz" aria-labelledby="pzt"><form id="pzf" novalidate><h2 id="pzt">Lever le pied</h2><p class="hint">Malade, crevé ou en déplacement ? Tes séances s'adaptent jusqu'à la date choisie. En cas de douleur ou de fièvre, demande à un médecin avant de reprendre.</p>
- <label for="pzd">Jusqu'au<input id="pzd" type="date"></label><label for="pzm">Mes séances prévues<select id="pzm"><option value="off">Les mettre en pause</option><option value="light">Les alléger d'un tiers, à intensité facile</option></select></label><p class="err" id="pze" role="alert" hidden></p>
+<dialog id="pz" aria-labelledby="pzt"><form id="pzf" novalidate><h2 id="pzt">Coupure ou allègement</h2><p class="hint">Blessure, maladie, fatigue ou déplacement ? Tes séances s'adaptent jusqu'à la date choisie. En cas de douleur ou de fièvre, demande à un médecin avant de reprendre.</p>
+ <label for="pzd">Jusqu'au<input id="pzd" type="date"></label><label for="pzm">Mes séances prévues<select id="pzm"><option value="off">Les mettre en pause</option><option value="light">Réduire le volume d'un tiers, en Z2</option></select></label><p class="err" id="pze" role="alert" hidden></p>
  <div class="row act"><button class="go" id="pzk" type="submit">Adapter</button><button type="button" id="pzx">Annuler</button></div></form></dialog>
 <dialog id="pdg" aria-labelledby="pt"><form id="pf" novalidate>
  <h2 id="pt">Préparer</h2>
@@ -295,7 +308,7 @@ function zones(km,min){
  const vo=v=>-4.6+.182258*v+.000104*v*v,pc=t=>.8+.1894393*Math.exp(-.012778*t)+.2989558*Math.exp(-.1932605*t),V=vo(km*1000/min)/pc(min);
  const at=q=>1000/((-.182258+Math.sqrt(.182258**2+4*.000104*(V*q+4.6)))/(2*.000104));
  const pred=d=>{let a=d*1.8,b=d*20;for(let i=0;i<50;i++){const t=(a+b)/2;vo(d*1000/t)/pc(t)>V?a=t:b=t}return a};
- return{E:[at(.72),at(.62)],T:at(.88),I:at(.98),R:at(1.06),pred};
+ return{E:[at(.72),at(.62)],T:at(.88),I:at(.98),R:at(1.06),vma:60/at(1),pred};
 }
 /* Sorties longues jusqu'à l'échéance : hausse de 10 % max, semaine allégée sur quatre, puis affûtage. */
 function build(now,ev,d,s,P,step){
@@ -317,7 +330,7 @@ function kind(raw,title){
 }
 /* Type par défaut : une sortie bien plus longue que la médiane devient « Sortie longue ». */
 function settle(A,hist=[]){
- for(const[k,d]of[['course','Tranquille'],['velo','Endurance']]){const l=[...A,...hist].filter(x=>x.sport===k&&x.dist>0).map(x=>x.dist).sort((a,b)=>a-b),md=l[l.length>>1]||0;for(const x of A)if(x.sport===k&&!x.type)x.type=l.length>3&&x.dist>=md*1.4?'Sortie longue':d}
+ for(const[k,d]of[['course','Endurance fondamentale'],['velo','Endurance']]){const l=[...A,...hist].filter(x=>x.sport===k&&x.dist>0).map(x=>x.dist).sort((a,b)=>a-b),md=l[l.length>>1]||0;for(const x of A)if(x.sport===k&&!x.type)x.type=l.length>3&&x.dist>=md*1.4?'Sortie longue':d}
  return A;
 }
 /* Activités d'Intervals.icu, au même format que l'import CSV. */
@@ -377,25 +390,25 @@ function fit(S,now,ahead){
  for(let n=a;n<=now+ahead;n++){const l=D[n]||0;c+=(l-c)/42;f+=(l-f)/7;o.push({n,c,f})}return o;
 }
 /* Prévu contre fait : à 20 % près, c'est comme prévu. */
-function comply(s){const p=s.pv;if(!p||s.st!=='done')return'';const q=p.dist>0&&s.dist>0?s.dist/p.dist:p.dur>0&&s.dur>0?s.dur/p.dur:0;return!q?'':q<.8?'Plus court que prévu':q>1.2?'Plus long que prévu':'Comme prévu'}
+function comply(s){const p=s.pv;if(!p||s.st!=='done')return'';const q=p.dist>0&&s.dist>0?s.dist/p.dist:p.dur>0&&s.dur>0?s.dur/p.dur:0;return!q?'':q<.8?'Sous le prévu':q>1.2?'Au-dessus du prévu':'Conforme au plan'}
 /* Phase du chrono après e secondes : 5 s de préparation, puis effort et récup. */
 function phase(e,w,q,n){if(e<5)return{p:'Prépare-toi',t:5-e,i:0};e-=5;const c=w+q;if(e>=n*c-q)return{p:'Terminé',t:0,i:n};const i=Math.floor(e/c),x=e-i*c;return x<w?{p:'Effort',t:w-x,i:i+1}:{p:'Récup',t:c-x,i:i+1}}
 /*END*/
 const SP={
- course:{n:'Course à pied',t:['Tranquille','Fractionné','Seuil','Sortie longue','Côtes','Trail','Compétition'],u:'km',ph:'Ex. 8 × 400 m, récup 1 min 15'},
- velo:{n:'Vélo',t:['Endurance','Intervalles','Sortie longue','Home trainer','Récupération'],u:'km',ph:'Ex. 3 × 10 min au seuil'},
+ course:{n:'Course à pied',t:['Endurance fondamentale','Fractionné','Seuil','Sortie longue','Côtes','Trail','Récupération','Compétition'],u:'km',ph:'Ex. 8 × 400 m, récup 1 min 15'},
+ velo:{n:'Vélo',t:['Endurance','Sortie longue','Intervalles','Seuil','PMA','Home trainer','Récupération'],u:'km',ph:'Ex. 3 × 10 min au seuil'},
  natation:{n:'Natation',t:['Technique','Endurance','Fractionné','Eau libre'],u:'m',ph:'Ex. 10 × 100 m crawl, récup 20 s'},
  muscu:{n:'Muscu',t:['Haut du corps','Bas du corps','Full body','Push','Pull','Jambes'],ph:'Ce que tu veux noter en plus'},
  crossfit:{n:'Crossfit',t:['WOD','Force','Gymnastique','Haltéro','Open gym'],ph:'Ex. AMRAP 12 min, puis ton score'},
  autre:{n:'Autre',t:['Mobilité','Yoga','Randonnée','Sport collectif'],u:'km',ph:'Ce que tu fais dans la séance'}};
-const IN=['','Très facile','Facile','Modérée','Dure','À fond'];
+const IZ=['','Z1 Récup','Z2 Endurance','Z3 Tempo','Z4 Seuil','Z5 VO2max'],IL=['','Léger','Modéré','Soutenu','Lourd','Max'],inz=k=>['muscu','crossfit'].includes(k)?IL:IZ;
 const $=i=>document.getElementById(i), esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const sp=k=>SP[k]?k:'autre';
 const nowN=()=>{const d=new Date;return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
 const fmt=(n,o)=>new Date(n*864e5).toLocaleDateString('fr-FR',{timeZone:'UTC',...o});
 const dm=n=>fmt(n,{day:'numeric',month:'short'}), hm=m=>(m=Math.round(m))<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 const fr=x=>String(x).replace('.',','), one=(n,s,p)=>n+' '+(n>1?p||s+'s':s);
-const par=s=>[s.time,s.dur&&hm(s.dur),s.dist&&fr(s.dist)+' '+(s.sport==='natation'?'m':'km'),s.dplus&&s.dplus+' m D+',s.hr&&s.hr+' bpm',IN[s.rpe]].filter(Boolean).join(' · ');
+const par=s=>[s.time,s.dur&&hm(s.dur),s.dist&&fr(s.dist)+' '+(s.sport==='natation'?'m':'km'),s.dplus&&s.dplus+' m D+',s.hr&&s.hr+' bpm',inz(s.sport)[s.rpe]].filter(Boolean).join(' · ');
 let S=[],H=[],X=[],PR=[],col=null,ready=false,W=monday(nowN()),F=null,LS='planning-sport-v1';
 const st=t=>$('st').textContent=t;
 
@@ -403,10 +416,11 @@ const st=t=>$('st').textContent=t;
 const local=()=>{try{localStorage.setItem(LS,JSON.stringify([...S,...H,...X]))}catch{st("Ce navigateur bloque l'enregistrement : tes séances disparaîtront à la fermeture.")}};
 const okd=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&iso(num(d))===d,n0=v=>{v=+v;return v>0&&v<1e7?v:0};
 /* Remet chaque séance au bon format : une donnée abîmée ne casse pas l'app. */
-function clean(x){const y={...x,type:String(x.type||'Séance').slice(0,60),note:String(x.note||'')};for(const k of['dur','dist','dplus','rpe','hr'])if(k in y)y[k]=n0(y[k]);
+const ren=t=>norm(t)==='tranquille'?'Endurance fondamentale':t;
+function clean(x){const y={...x,type:String(ren(x.type)||'Séance').slice(0,60),note:String(x.note||'')};for(const k of['dur','dist','dplus','rpe','hr'])if(k in y)y[k]=n0(y[k]);
  const e=l=>Array.isArray(l)?l.filter(z=>z&&z.n).map(z=>({n:String(z.n),s:n0(z.s),r:n0(z.r),w:n0(z.w)})):[];if('ex'in y)y.ex=e(y.ex);
  if(y.pv)y.pv={dur:n0(y.pv.dur),dist:n0(y.pv.dist)};if(y.full)y.full={dur:n0(y.full.dur),dist:n0(y.full.dist),dplus:n0(y.full.dplus),rpe:n0(y.full.rpe),ex:e(y.full.ex)};return y}
-const load=a=>{a=a.filter(x=>x&&typeof x==='object'&&x.id);S=a.filter(x=>x.k==='s'&&okd(x.date)).map(clean);H=a.filter(x=>x.k==='h'&&x.key);X=a.filter(x=>['g','p','m','f','z'].includes(x.k)||(x.k==='e'&&okd(x.date)))};
+const load=a=>{a=a.filter(x=>x&&typeof x==='object'&&x.id);S=a.filter(x=>x.k==='s'&&okd(x.date)).map(clean);H=a.filter(x=>x.k==='h'&&x.key).map(x=>({...x,key:x.key.replace('course|tranquille|','course|endurance fondamentale|'),...(x.p?{p:{...x.p,type:ren(x.p.type)}}:{})}));H=H.filter((x,i)=>H.findIndex(y=>y.key===x.key)===i);X=a.filter(x=>['g','p','m','f','z'].includes(x.k)||(x.k==='e'&&okd(x.date)))};
 const chain={};
 function run(id,f){const p=(chain[id]||Promise.resolve()).then(f).catch(async e=>{if(e?.code==='unavailable'){await new Promise(r=>setTimeout(r,600+Math.random()*600));return f()}throw e}).then(()=>{if($('st').dataset.e){delete $('st').dataset.e;st('')}}).catch(e=>{$('st').dataset.e=1;st(e?.code==='quota_exceeded'?"Espace plein : supprime d'anciennes séances pour continuer.":"La dernière modification n'a pas été enregistrée. Vérifie ta connexion et refais-la.")});chain[id]=p}
 function put(x){if(x.gid&&IC?.skip?.includes(x.gid)){IC.skip=IC.skip.filter(g=>g!==x.gid);icS()}const L=x.k==='s'?S:x.k==='h'?H:X,i=L.findIndex(y=>y.id===x.id);i<0?L.push(x):L[i]=x;draw();if(col){const{id,...b}=x;run(id,()=>col.doc(id).set(b))}else local()}
@@ -424,7 +438,7 @@ const txt=s=>[s.wod&&s.wod+(s.score?' : '+s.score:'')+(s.rx==='rx'?' Rx':s.rx===
 let busy=false;
 const fine=matchMedia('(pointer:fine)').matches;
 function card(s){const cp=comply(s);return `<div ${fine?`draggable="true" data-s="${esc(s.id)}"`:''} class="s ${sp(s.sport)} ${s.st==='done'?'done':''}"><div class="top"><span>${s.st==='skip'?'Sautée · ':''}${s.sport==='course'?'Course':SP[sp(s.sport)].n}</span><button class="ck" id="c-${esc(s.id)}" data-a="tick" data-v="${esc(s.id)}" aria-pressed="${s.st==='done'}" aria-label="${esc(s.type)} : séance faite"><i><svg viewBox="0 0 16 16"><path d="M3 8l4 4 6-8"/></svg></i></button></div><button class="ed" id="e-${esc(s.id)}" data-a="edit" data-v="${esc(s.id)}"><b>${esc(s.type)}</b>${esc(court(s))}${s.light?'<br>Version légère':''}${cp?`<br><span class="cp">${cp}</span>`:''}${txt(s)?`<small>${esc(txt(s))}</small>`:''}</button></div>`}
-function ghost(p,i){return `<div class="g"><span>${SP[sp(p.sport)].n}</span><b>${esc(p.type)}</b><p>${esc(court({...strip(p.last),time:''})||'Durée à préciser')}</p><p class="why">${esc(p.why)}</p><div class="row"><button class="yes" id="y-${i}" data-a="yes" data-v="${i}">On la refait</button><button id="m-${i}" data-a="mod" data-v="${i}">Modifier</button><button id="n-${i}" data-a="non" data-v="${i}">Non</button></div></div>`}
+function ghost(p,i){return `<div class="g"><span>${SP[sp(p.sport)].n}</span><b>${esc(p.type)}</b><p>${esc(court({...strip(p.last),time:''})||'Durée à préciser')}</p><p class="why">${esc(p.why)}</p><div class="row"><button class="yes" id="y-${i}" data-a="yes" data-v="${i}">Planifier</button><button id="m-${i}" data-a="mod" data-v="${i}">Modifier</button><button id="n-${i}" data-a="non" data-v="${i}">Ignorer</button></div></div>`}
 function draw(){
  if(busy)return;
  const now=nowN(),foc=document.activeElement?.id;
@@ -433,7 +447,7 @@ function draw(){
  const zz=X.find(x=>x.k==='z');PR=ready?propose(S,H,W,now).filter(p=>!zz||p.date>zz.until):[];
  const tot=act.reduce((a,s)=>a+(s.dur||0),0);
  $('sum').textContent=!act.length?(PR.length?'Rien de posé, '+one(PR.length,'proposition'):'Rien de posé pour cette semaine'):one(dn.length,'séance faite','séances faites')+' sur '+act.length+(tot?' · '+hm(tot)+' au total':'');
- $('all').hidden=PR.length<2;$('all').textContent='Tout refaire ('+PR.length+')';
+ $('all').hidden=PR.length<2;$('all').textContent='Tout planifier ('+PR.length+')';
  $('empty').hidden=!ready||S.length>0||H.length>0;
  $('lanes').innerHTML=J.map((j,d)=>{const n=W+d,l=wS.filter(s=>num(s.date)===n).sort((a,b)=>(a.time||'99')<(b.time||'99')?-1:1);
   return `<section data-n="${n}" class="day ${n===now?'now':''}"><div class="dh"><div class="n">${new Date(n*864e5).getUTCDate()}</div><span>${n===now?"Aujourd'hui":j[0].toUpperCase()+j.slice(1)}</span></div><div class="cards">${l.map(card).join('')}${PR.map((p,i)=>p.wd===d?ghost(p,i):'').join('')}</div><button class="add" id="a-${d}" data-a="add" data-v="${n}" ${ready?'':'disabled'} aria-label="Ajouter une séance ${j}">+<span> Ajouter</span></button></section>`}).join('');
@@ -452,19 +466,23 @@ function draw(){
 const goals=()=>X.find(x=>x.k==='g')?.per||{};
 function extras(wS,now){
  const G=goals(),cnt=(m,k)=>S.filter(s=>s.st==='done'&&sp(s.sport)===k&&monday(num(s.date))===m).length;
- $('gl').innerHTML=Object.keys(SP).map(k=>{const g=+G[k]||0,d=cnt(W,k);return `<div class="o ${k}"><span>${SP[k].n}</span><span class="pt" role="img" aria-label="${d} faites sur ${g}">${Array.from({length:g},(_,i)=>`<i class="${i<d?'y':''}"></i>`).join('')}</span><button id="g-${k}-m" data-a="goal" data-v="${k}" data-m="-1" aria-label="Un de moins, ${SP[k].n}" ${g&&ready?'':'disabled'}>−</button><output>${g}</output><button id="g-${k}-p" data-a="goal" data-v="${k}" data-m="1" aria-label="Un de plus, ${SP[k].n}" ${g<14&&ready?'':'disabled'}>+</button></div>`}).join('');
+ $('gl').innerHTML=Object.keys(SP).map(k=>{const g=+G[k]||0,d=0;return `<div class="o ${k}"><span>${SP[k].n}</span><button id="g-${k}-m" data-a="goal" data-v="${k}" data-m="-1" aria-label="Un de moins, ${SP[k].n}" ${g&&ready?'':'disabled'}>−</button><output>${g}</output><button id="g-${k}-p" data-a="goal" data-v="${k}" data-m="1" aria-label="Un de plus, ${SP[k].n}" ${g<14&&ready?'':'disabled'}>+</button></div>`}).join('');
  const ks=Object.keys(SP).filter(k=>G[k]>0),ok=m=>ks.length&&ks.every(k=>cnt(m,k)>=G[k]);let n=0,m=monday(now);if(ok(m))n++;for(m-=7;ok(m);m-=7)n++;
- $('ser').textContent=!ks.length?'Choisis un nombre de séances par semaine et par sport.':n?one(n,'semaine réussie','semaines réussies d’affilée')+(ok(monday(now))?', celle-ci comprise.':'.'):'Les ronds se remplissent quand tu coches une séance faite.';
+ $('ser').textContent=!ks.length?'Fixe un nombre de séances par sport pour suivre ta régularité.':n?one(n,'semaine réussie','semaines réussies d’affilée')+(ok(monday(now))?', celle-ci comprise.':'.'):'Validé dès que chaque sport atteint son objectif.';
  const E=X.filter(x=>x.k==='e').sort((a,b)=>a.date<b.date?-1:1),nx=E.find(e=>num(e.date)>=now),jj=e=>{const d=num(e.date)-now;return d<0?'Passé':d?'J-'+d:'Jour J'};
  $('nx').hidden=!nx;if(nx)$('nx').textContent=nx.name+' : '+(num(nx.date)===now?"c'est aujourd'hui":'dans '+one(num(nx.date)-now,'jour'));
- $('evs').innerHTML=E.map(e=>`<div class="e"><div class="n">${jj(e)}</div><div><strong>${esc(e.name)}</strong><br>${fmt(num(e.date),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>${num(e.date)>now+7?S.some(s=>s.pl===e.id&&s.st==='plan'&&num(s.date)>=now)?`<button data-a="unplan" data-v="${esc(e.id)}">Retirer le plan</button>`:`<button data-a="prep" data-v="${esc(e.id)}">Préparer</button>`:''}<button data-a="evdel" data-v="${esc(e.id)}" aria-label="Supprimer ${esc(e.name)}">Supprimer</button></div>`).join('')||'<p>Ajoute une date et le compte à rebours s’affiche en haut du planning.</p>';
+ const bts=e=>(num(e.date)>now+7?S.some(s=>s.pl===e.id&&s.st==='plan'&&num(s.date)>=now)?`<button data-a="unplan" data-v="${esc(e.id)}">Retirer le plan</button>`:`<button class="go" data-a="prep" data-v="${esc(e.id)}">Créer un plan</button>`:'')+`<button data-a="evdel" data-v="${esc(e.id)}" aria-label="Supprimer ${esc(e.name)}">Supprimer</button>`,dl=e=>fmt(num(e.date),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const pg=e=>{const l=S.filter(s=>s.pl===e.id),k=l.filter(s=>s.st==='done').length;return l.length?`<div class="bar"><i style="width:${k/l.length*100}%"></i></div><small>Plan : ${one(k,'séance faite','séances faites')} sur ${l.length}</small>`:''};
+ $('evs').innerHTML=(nx?`<div class="hero"><div class="n">${jj(nx)}</div><div><strong>${esc(nx.name)}</strong>${dl(nx)}${pg(nx)}</div><div class="row">${bts(nx)}</div></div>`:'<p>Aucune compétition au calendrier.</p>')+E.filter(e=>e!==nx).map(e=>`<div class="e"><div class="n">${jj(e)}</div><div><strong>${esc(e.name)}</strong><br>${dl(e)}</div>${bts(e)}</div>`).join('');
+ $('gv').innerHTML=ks.map(k=>{const d=cnt(monday(now),k),g=+G[k];return `<div class="go2 ${k}"><strong>${SP[k].n}</strong><div class="bar"><i style="width:${Math.min(1,d/g)*100}%"></i></div><span>${d} / ${g}</span></div>`}).join('');
+ if(ready&&!extras.o){extras.o=1;$('dev').open=!E.length;$('dgl').open=!ks.length}
  const mm=x=>{const s=Math.round(x*60);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
  const R=records(S),ord=Object.keys(SP);
- $('rec').innerHTML=R.sort((a,b)=>ord.indexOf(a.sp)-ord.indexOf(b.sp)).map((o,i,L)=>(L[i-1]?.sp!==o.sp?`<h3 class="${sp(o.sp)}">${SP[sp(o.sp)].n}</h3>`:'')+`<div class="r"><div><strong>${esc(o.l)}</strong><small>${o.f==='kg'?'Charge max · ':''}${dm(num(o.date))}${!o.first&&now-num(o.date)<=7&&num(o.date)<=now?' · <em>Nouveau</em>':''}</small></div><div class="n">${o.f==='t'?mm(o.v):o.f.startsWith('sc:')?esc(o.f.slice(3)):o.f==='pk'?mm(o.v)+' /km':o.f==='p100'?mm(o.v)+' /100 m':fr(o.v)+' '+o.f}</div></div>`).join('')||'<p>Coche une séance faite avec une distance ou une charge pour voir ton premier record.</p>';
+ $('rec').innerHTML=R.sort((a,b)=>ord.indexOf(a.sp)-ord.indexOf(b.sp)).map((o,i,L)=>(L[i-1]?.sp!==o.sp?`${i?'</div>':''}<div><h3 class="${sp(o.sp)}">${SP[sp(o.sp)].n}</h3>`:'')+`<div class="r"><div><strong>${esc(o.l)}</strong><small>${o.f==='kg'?'Charge max · ':''}${dm(num(o.date))}${!o.first&&now-num(o.date)<=7&&num(o.date)<=now?' · <em>Nouveau</em>':''}</small></div><div class="n">${o.f==='t'?mm(o.v):o.f.startsWith('sc:')?esc(o.f.slice(3)):o.f==='pk'?mm(o.v)+' /km':o.f==='p100'?mm(o.v)+' /100 m':fr(o.v)+' '+o.f}</div></div>`+(i===L.length-1?'</div>':'')).join('')||'<p>Coche une séance faite avec une distance ou une charge pour voir ton premier record.</p>';
  const w=[],c=load4(S,W);
  if(c>=30)w.push(`Charge de la semaine : ${c} % au-dessus de ta moyenne des 4 semaines d'avant (durée × intensité).`);
  const hard=[...new Set(wS.filter(s=>s.st!=='skip'&&s.rpe>=4).map(s=>num(s.date)))].sort((a,b)=>a-b),i=hard.findIndex((x,j)=>hard[j+1]===x+1);
- if(i>=0)w.push(`Deux jours durs de suite : ${J[wd(hard[i])]} et ${J[wd(hard[i]+1)]}. Tu peux en décaler un si tu veux récupérer entre les deux.`);
+ if(i>=0)w.push(`Deux séances intenses d'affilée : ${J[wd(hard[i])]} et ${J[wd(hard[i]+1)]}. Décale-en une pour récupérer 48 h entre les deux.`);
  $('warn').innerHTML=w.length?'<div class="box warn">'+w.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>':'';
 }
 
@@ -481,9 +499,9 @@ function after(s){
  const n=num(s.date),j=J[wd(n)],k=keyOf(s),h=H.find(x=>x.key===k),name=SP[sp(s.sport)].n+' « '+s.type+' »';
  if(h?.mode)return;
  const o=detect(S,H,Math.max(monday(n),monday(nowN()))+7).find(x=>x.key===k);
- if(o)return ask(`${name} : ${o.every===2?'un '+j+' sur deux':o.hits+' '+j+'s en 4 semaines'}. Je te la reproposerai.`,[['Parfait'],['La fixer chaque semaine',()=>habit(k,{mode:'pin',p:strip(s)})],['Ne plus proposer',()=>habit(k,{mode:'mute',p:strip(s)})]]);
+ if(o)return ask(`${name} : ${o.every===2?'un '+j+' sur deux':o.hits+' '+j+'s en 4 semaines'}. Elle te sera proposée automatiquement.`,[['Parfait'],['La fixer chaque semaine',()=>habit(k,{mode:'pin',p:strip(s)})],['Ne plus proposer',()=>habit(k,{mode:'mute',p:strip(s)})]]);
  if(S.some(x=>x.id!==s.id&&x.date===iso(n+7)&&base(x)===base(s)))return;
- ask(`${name} enregistrée. On la refait ${j} prochain, le ${dm(n+7)} ?`,[['Oui, une fois',()=>put(plan(s,iso(n+7)))],['Toutes les semaines',()=>habit(k,{mode:'pin',p:strip(s)})],['Non']]);
+ ask(`${name} enregistrée. La reprogrammer ${j} prochain, le ${dm(n+7)} ?`,[['Une fois',()=>put(plan(s,iso(n+7)))],['Toutes les semaines',()=>habit(k,{mode:'pin',p:strip(s)})],['Non']]);
 }
 
 /* Formulaire */
@@ -495,10 +513,10 @@ function chips(){
  $('fs').innerHTML=Object.keys(SP).map(k=>`<button type="button" class="chip ${k}" data-s="${k}" aria-pressed="${k===F.sport}">${SP[k].n}</button>`).join('');
  const mine=[...new Set(S.filter(s=>s.sport===F.sport).map(s=>s.type))].filter(t=>!o.t.some(x=>norm(x)===norm(t))).slice(-6);
  $('fy').innerHTML=[...o.t,...mine].map(t=>`<button type="button" class="chip ${F.sport}" data-y="${esc(t)}" aria-pressed="${!$('cu').value.trim()&&norm(t)===norm(F.type)}">${esc(t)}</button>`).join('');
- $('fi').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${F.rpe===i}">${IN[i]}</button>`).join('');
+ $('fi').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${F.rpe===i}">${inz(F.sport)[i]}</button>`).join('');
  $('dil').hidden=!o.u;$('diu').textContent='Distance ('+(o.u||'km')+')';$('del').hidden=!['course','velo','autre'].includes(F.sport);
  $('wob').hidden=F.sport!=='crossfit';$('exb').hidden=!['muscu','crossfit'].includes(F.sport);gears($('ge').value);
- const z=F.sport==='course'&&zn(),q=norm(typ()),cb=!z?'':['tranquille','sortie longue'].includes(q)?'Allure cible : '+mk(z.E[0])+' à '+mk(z.E[1])+' /km':q==='seuil'?'Allure cible : '+mk(z.T)+' /km':q==='fractionné'?'Allure cible : '+mk(z.I)+' /km, soit '+mk(z.I*.4)+' au 400 m':'';$('cb').textContent=cb;$('cb').hidden=!cb;
+ const z=F.sport==='course'&&zn(),q=norm(typ()),cb=!z?'':['endurance fondamentale','sortie longue','récupération'].includes(q)?'Allure cible : '+mk(z.E[0])+' à '+mk(z.E[1])+' /km':q==='seuil'?'Allure cible : '+mk(z.T)+' /km':q==='fractionné'?'Allure cible : '+mk(z.I)+' /km, soit '+mk(z.I*.4)+' au 400 m':'';$('cb').textContent=cb;$('cb').hidden=!cb;
  $('nol').textContent='Contenu et notes';$('no').placeholder=o.ph;pace();
 }
 const N=i=>{const x=parseFloat($(i).value.replace(/\s/g,'').replace(',','.'));return x>0?x:0};
@@ -560,7 +578,7 @@ $('su').onclick=()=>{const s=S.find(x=>x.id===F.id);$('dlg').close();if(!s)retur
 $('re').onclick=()=>{const s=S.find(x=>x.id===F.id);$('dlg').close();if(!s)return;const d=iso(num(s.date)+7);put(plan(s,d));ask('Reprise le '+fmt(num(d),{weekday:'long',day:'numeric',month:'long'})+'.',[['Voir la semaine',()=>{W=monday(num(d));location.hash='semaine';draw()}]],8000)};
 
 function refuse(key,mon,p){const h=H.find(x=>x.key===key);habit(key,{no:[...new Set([...(h?.no||[]),mon])].slice(-20),p:h?.p||strip(p)})}
-$('ef').addEventListener('submit',e=>{e.preventDefault();if(!ready)return;const name=$('en').value.trim(),date=$('ed').value,b=!name||!date;$('ee').hidden=!b;if(b){$('ee').textContent="Donne un nom et une date à l'échéance.";return}put({k:'e',id:'e'+nid(),name,date});$('en').value=$('ed').value=''});
+$('ef').addEventListener('submit',e=>{e.preventDefault();if(!ready)return;const name=$('en').value.trim(),date=$('ed').value,b=!name||!date;$('ee').hidden=!b;if(b){$('ee').textContent="Donne un nom et une date à l'épreuve.";return}put({k:'e',id:'e'+nid(),name,date});$('en').value=$('ed').value=''});
 
 /* Allures, carnet, matériel, forme */
 $('af').onsubmit=e=>{e.preventDefault();if(!ready)return;const km=+$('ad').value,a=$('at').value.trim().replace(/h/i,':').split(':').map(Number);let min=a.length===3?a[0]*60+a[1]+a[2]/60:a.length===2?a[0]+a[1]/60:a[0];if(a.length===2&&min/km<2.2)min=a[0]*60+a[1];
@@ -596,28 +614,28 @@ function cond(now){
  const v=$('cf'),L=S.filter(s=>s.st==='plan').map(s=>num(s.date)).filter(n=>n>now&&n<=now+21),P=fit(S,now,L.length?Math.max(...L)-now:0);v.style.display=P?'':'none';
  if(!P){$('cot').textContent='Il faut deux semaines de séances faites, avec leur durée, pour tracer la courbe. L’intensité la rend plus juste.';return}
  const t=P.find(p=>p.n===now),q=t.c>0?(t.c-t.f)/t.c*100:0;
- $('cot').textContent=(q>20?'Très reposé : ta charge a beaucoup baissé.':q>5?'Frais : bon moment pour une séance dure ou une course.':q>=-10?'Équilibre : tu entretiens ta condition.':q>=-30?'En charge : tu progresses si tu récupères bien.':'Fatigue élevée : pense à une journée légère.')+(now-P[0].n<42?' Repère encore approximatif avant six semaines de suivi.':'')+' Calcul : durée × intensité.';
+ $('cot').textContent=(q>20?'Désentraînement possible : ta charge a beaucoup baissé.':q>5?'Affûté : bon moment pour une séance clé ou une compétition.':q>=-10?'Maintien : ta charge est stable.':q>=-30?'En surcharge progressive : tu construis, soigne ta récupération.':'Fatigue élevée : prévois une journée de récupération.')+(now-P[0].n<42?' Repère encore approximatif avant six semaines de suivi.':'')+' Fond : charge moyenne sur 42 jours. Fatigue : sur 7 jours. Charge = durée × intensité.';
  const Q=P.filter(p=>p.n>=now-83),w=v.clientWidth||320,mx=Math.max(1,...Q.flatMap(p=>[p.c,p.f]))*1.12,a=Q[0].n,z=Q[Q.length-1].n,x=n=>4+(n-a)/Math.max(1,z-a)*(w-90),yy=k=>186-k/mx*172;
  const pt=(l,k)=>l.map((p,i)=>(i?'L':'M')+x(p.n).toFixed(1)+' '+yy(p[k]).toFixed(1)).join(''),past=Q.filter(p=>p.n<=now),fut=Q.filter(p=>p.n>=now),e=Q[Q.length-1];let yc=yy(e.c)+4,yf=yy(e.f)+4;if(Math.abs(yc-yf)<16){const m=(yc+yf)/2,s=yc<yf?-8:8;yc=m+s;yf=m-s}
- v.setAttribute('viewBox','0 0 '+w+' 220');v.innerHTML=`<line x1="0" x2="${w}" y1="186" y2="186"/><path class="b" d="${pt(past,'f')}"/><path class="a" d="${pt(past,'c')}"/>${fut.length>1?`<path class="b d" d="${pt(fut,'f')}"/><path class="a d" d="${pt(fut,'c')}"/>`:''}<text x="${x(z)+8}" y="${yc}">Condition</text><text x="${x(z)+8}" y="${yf}">Fatigue</text><text x="0" y="210">${dm(a)}</text><text x="${x(now)}" y="210" text-anchor="${fut.length>1?'middle':'end'}">Aujourd'hui</text>`;
+ v.setAttribute('viewBox','0 0 '+w+' 220');v.innerHTML=`<line x1="0" x2="${w}" y1="186" y2="186"/><path class="b" d="${pt(past,'f')}"/><path class="a" d="${pt(past,'c')}"/>${fut.length>1?`<path class="b d" d="${pt(fut,'f')}"/><path class="a d" d="${pt(fut,'c')}"/>`:''}<text x="${x(z)+8}" y="${yc}">Fond</text><text x="${x(z)+8}" y="${yf}">Fatigue</text><text x="0" y="210">${dm(a)}</text><text x="${x(now)}" y="210" text-anchor="${fut.length>1?'middle':'end'}">Aujourd'hui</text>`;
 }
 const unlight=s=>{const{light,full,pz,...q}=s;return{...q,...full}};
 $('pzx').onclick=()=>$('pz').close();
 $('pzf').onsubmit=e=>{e.preventDefault();const v=$('pzd').value,now=nowN(),bad=!v||num(v)<now||num(v)>now+60;$('pze').hidden=!bad;if(bad){$('pze').textContent='Choisis une date dans les 60 prochains jours.';return}
  const off=$('pzm').value==='off',L=S.filter(s=>s.st==='plan'&&num(s.date)>=now&&num(s.date)<=num(v)&&(off||!s.light));$('pz').close();
- bulk([...L.map(s=>off?{...s,st:'skip',pz:true}:{...lighten(s),pz:true}),{k:'z',id:'pause',until:v,mode:off?'off':'light'}]).then(ok=>ok&&ask((L.length?one(L.length,'séance adaptée','séances adaptées'):'Aucune séance à adapter')+'. '+(off?'Repose-toi bien.':'Vas-y doucement.'),[['OK']],8000))};
+ bulk([...L.map(s=>off?{...s,st:'skip',pz:true}:{...lighten(s),pz:true}),{k:'z',id:'pause',until:v,mode:off?'off':'light'}]).then(ok=>ok&&ask((L.length?one(L.length,'séance adaptée','séances adaptées'):'Aucune séance à adapter')+'. '+(off?'Bonne récupération.':'Reste en Z2.'),[['OK']],8000))};
 function more(now){
  bilan(now);cond(now);
  const p=X.find(x=>x.k==='p'),z=zn(),t=m=>{const s=Math.round(m*60),h=Math.floor(s/3600);return h?h+' h '+String(Math.floor(s%3600/60)).padStart(2,'0'):mk(m)};
- $('al2').innerHTML=z?[['Tranquille et sortie longue','Tu peux parler sans peine',mk(z.E[0])+' à '+mk(z.E[1])],['Seuil','Blocs de 10 à 20 min',mk(z.T)],['Fractionné long','800 à 1 200 m, soit '+mk(z.I*.4)+' au 400 m',mk(z.I)],['Fractionné court','200 à 400 m, soit '+mk(z.R*.2)+' au 200 m',mk(z.R)]].map(o=>`<div class="z"><strong>${o[0]}</strong><span class="n">${o[2]} /km</span><small>${o[1]}</small></div>`).join('')+`<p class="hint" style="margin-top:10px">D'après ${t(p.min)} sur ${p.km===21.0975?'semi':p.km===42.195?'marathon':fr(p.km)+' km'}. Temps équivalents : 5 km en ${t(z.pred(5))}, 10 km en ${t(z.pred(10))}, semi en ${t(z.pred(21.0975))}, marathon en ${t(z.pred(42.195))}, avec l'entraînement qui va avec. Estimations (équations de Daniels et Gilbert).</p>`:'';
+ $('al2').innerHTML=z?[['Endurance fondamentale','Footing et sortie longue',mk(z.E[0])+' à '+mk(z.E[1])],['Seuil','Blocs de 10 à 20 min',mk(z.T)],['VMA longue','800 à 1 200 m, soit '+mk(z.I*.4)+' au 400 m',mk(z.I)],['VMA courte','200 à 400 m, soit '+mk(z.R*.2)+' au 200 m',mk(z.R)]].map(o=>`<div class="z"><strong>${o[0]}</strong><span class="n">${o[2]} /km</span><small>${o[1]}</small></div>`).join('')+`<p class="hint" style="margin-top:10px">VMA estimée : ${fr(z.vma.toFixed(1))} km/h, d'après ${t(p.min)} sur ${p.km===21.0975?'semi':p.km===42.195?'marathon':fr(p.km)+' km'}. Chronos équivalents : 5 km en ${t(z.pred(5))}, 10 km en ${t(z.pred(10))}, semi en ${t(z.pred(21.0975))}, marathon en ${t(z.pred(42.195))}, avec l'entraînement qui va avec. Estimations (équations de Daniels et Gilbert).</p>`:'';
  const M=new Map();for(const s of S)if(s.st==='done')for(const x of lifts(s))M.set(flat(x.n),x.n);
  const cur=$('cx').value;$('cx').innerHTML=[...M].sort((a,b)=>a[1].localeCompare(b[1],'fr')).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');if(M.has(cur))$('cx').value=cur;curve();
  const ML=X.filter(x=>x.k==='m');
- $('ml').innerHTML=ML.map(m=>{const km=(+m.km0||0)+S.filter(s=>s.gear===m.id&&s.st==='done').reduce((a,s)=>a+(s.dist||0),0),q=km/m.max,hot=q>=.9;return `<div class="m"><div class="o" style="border:0;padding:0"><span><strong>${esc(m.name)}</strong></span><span>${Math.round(km)} sur ${Math.round(m.max)} km</span></div><div class="bar"><i class="${hot?'hot':''}" style="width:${Math.min(100,q*100)}%"></i></div>${hot?`<p><strong>${q>=1?'Limite dépassée : pense à le remplacer ou à le réviser.':'Bientôt à la limite : pense au remplacement ou à la révision.'}</strong></p>`:''}<div class="row">${m.def?'<span class="hint">Ajouté d’office à tes nouvelles séances</span>':`<button data-a="gdef" data-v="${esc(m.id)}">Utiliser d'office</button>`}<button data-a="evdel" data-v="${esc(m.id)}">Supprimer</button></div></div>`}).join('')||'<p>Ajoute tes chaussures ou ton vélo ci-dessous.</p>';
+ $('ml').innerHTML=ML.map(m=>{const km=(+m.km0||0)+S.filter(s=>s.gear===m.id&&s.st==='done').reduce((a,s)=>a+(s.dist||0),0),q=km/m.max,hot=q>=.9;return `<div class="m"><div class="o" style="border:0;padding:0"><span><strong>${esc(m.name)}</strong></span><span>${Math.round(km)} sur ${Math.round(m.max)} km</span></div><div class="bar"><i class="${hot?'hot':''}" style="width:${Math.min(100,q*100)}%"></i></div>${hot?`<p><strong>${q>=1?'Limite dépassée : pense à le remplacer ou à le réviser.':'Bientôt à la limite : prévois le remplacement ou la révision.'}</strong></p>`:''}<div class="row">${m.def?'<span class="hint">Ajouté d’office à tes nouvelles séances</span>':`<button data-a="gdef" data-v="${esc(m.id)}">Utiliser d'office</button>`}<button data-a="evdel" data-v="${esc(m.id)}">Supprimer</button></div></div>`}).join('')||'<p>Ajoute tes chaussures ou ton vélo ci-dessous.</p>';
  const d=iso(now),f=X.find(x=>x.k==='f'&&x.date===d)||{},n=FQ.filter(q=>f[q[0]]).length,sc=(f.sl||0)+(f.fa||0)+(f.co||0),T0=S.filter(s=>s.date===d&&s.st==='plan'&&!s.light);
  $('forme').hidden=!ready;
- $('fo').innerHTML=n<3||fed?FQ.map(([k,l,o])=>`<fieldset><legend>${l}</legend><div class="row">${o.map((t,i)=>`<button id="f-${k}${i}" data-a="feel" data-v="${k}" data-m="${i+1}" aria-pressed="${f[k]===i+1}">${t}</button>`).join('')}</div></fieldset>`).join('')+(n===3?'<button data-a="fok" class="yes">OK</button>':''):`<p>${sc<=5?'Jour de fatigue.':sc<=7?'Forme correcte.':'Bonne forme.'} ${sc>5?'Tu peux garder ta séance telle quelle.':T0.length?'Tu veux une version plus légère ? Un tiers en moins, à intensité facile.':S.some(s=>s.date===d&&s.light)?'Ta séance est déjà allégée.':'Pas de séance à alléger aujourd’hui.'}</p><div class="row">${sc<=5?T0.map(s=>`<button class="yes" data-a="light" data-v="${esc(s.id)}">Alléger ${esc(s.type)}</button>`).join(''):''}<button data-a="fed">Modifier</button></div>`;
- const Z=X.find(x=>x.k==='z'&&x.until>=d);$('fo').innerHTML+=Z?`<p><strong>${Z.mode==='off'?'En pause':'Séances allégées'} jusqu'au ${dm(num(Z.until))}</strong></p><button data-a="back">Reprendre</button>`:'<button data-a="pause">Lever le pied plusieurs jours</button>';
+ const Q0=n<3||fed;$('fo').className=Q0?'q':'';$('fo').innerHTML=Q0?FQ.map(([k,l,o])=>`<fieldset><legend>${l}</legend><div class="seg">${o.map((t,i)=>`<button id="f-${k}${i}" data-a="feel" data-v="${k}" data-m="${i+1}" aria-pressed="${f[k]===i+1}">${t}</button>`).join('')}</div></fieldset>`).join('')+(n===3?'<button data-a="fok" class="yes">OK</button>':''):`<p>${sc<=5?'Récupération insuffisante.':sc<=7?'État correct.':'Bien récupéré.'} ${sc>5?'Tu peux suivre la séance prévue.':T0.length?'Tu peux réduire le volume d’un tiers et rester en Z2.':S.some(s=>s.date===d&&s.light)?'Ta séance est déjà allégée.':'Pas de séance à alléger aujourd’hui.'}</p><div class="row">${sc<=5?T0.map(s=>`<button class="yes" data-a="light" data-v="${esc(s.id)}">Alléger : ${esc(s.type)}</button>`).join(''):''}<button data-a="fed">Modifier</button></div>`;
+ const Z=X.find(x=>x.k==='z'&&x.until>=d);$('fz').innerHTML=Z?`<strong>${Z.mode==='off'?'En pause':'Séances allégées'} jusqu'au ${dm(num(Z.until))}</strong> <button data-a="back">Reprendre</button>`:'<button data-a="pause">Déclarer une coupure</button>';
 }
 
 /* Plan jusqu'à l'échéance */
@@ -677,7 +695,7 @@ function tick(){
  $('chr').classList.toggle('eff',s.p==='Effort');
  const k=s.p+s.i,cd=Math.ceil(s.t);
  if(T.run){if(k!==T.last){if(T.last)bip(s.p==='Récup'?520:s.p==='Terminé'?660:880,s.p==='Terminé'?1:.35)}else if(cd!==T.cd&&cd<=3&&cd>0)bip(440,.1);if(s.p==='Terminé'){T.run=false;T.e=e;clearInterval(ti);awake(false)}}
- T.last=k;T.cd=cd;$('t-chrono').lastChild.textContent=T.run?ms(s.t):'Chrono';$('rs').textContent=T.run?'Récup '+ms(s.t):'Récup 1 min 30';$('tg').textContent=T.run?'Pause':on&&s.p!=='Terminé'?'Reprendre':'Démarrer';
+ T.last=k;T.cd=cd;$('t-outils').lastChild.textContent=T.run?ms(s.t):'Outils';$('rs').textContent=T.run?'Récup '+ms(s.t):'Récup 1 min 30';$('tg').textContent=T.run?'Pause':on&&s.p!=='Terminé'?'Reprendre':'Démarrer';
 }
 let wl=null;const awake=async on=>{try{if(on)wl??=await navigator.wakeLock.request('screen');else{await wl?.release();wl=null}}catch{wl=null}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T.run){wl=null;awake(true)}});
@@ -703,7 +721,7 @@ const A={
  prep:v=>{PE=X.find(x=>x.id===v);if(!PE)return;$('pt').textContent='Préparer « '+PE.name+' »';pre('sport');$('pdg').showModal()},
  unplan:v=>{const L=S.filter(s=>s.pl===v&&s.st==='plan'&&num(s.date)>=nowN());for(const s of L)del(s.id);ask(one(L.length,'séance retirée','séances retirées')+'.',[['Annuler',()=>bulk(L)]],9000)},
  goal:(k,b)=>{const g={...goals()};g[k]=Math.max(0,Math.min(14,(+g[k]||0)+ +b.dataset.m));put({k:'g',id:'goals',per:g})},
- evdel:v=>{const x=X.find(e=>e.id===v);if(!x)return;const pl=x.k==='e'?S.filter(s=>s.pl===v&&s.st==='plan'&&num(s.date)>=nowN()):[];del(v);if(pl.length)return ask('Échéance supprimée. Retirer aussi '+one(pl.length,'séance','séances')+' du plan ?',[['Oui, retirer',()=>{for(const s of pl)del(s.id)}],['Les garder'],['Annuler',()=>put(x)]]);ask(x.k==='m'?'Matériel supprimé.':'Échéance supprimée.',[['Annuler',()=>put(x)]],8000)},
+ evdel:v=>{const x=X.find(e=>e.id===v);if(!x)return;const pl=x.k==='e'?S.filter(s=>s.pl===v&&s.st==='plan'&&num(s.date)>=nowN()):[];del(v);if(pl.length)return ask('Compétition supprimée. Retirer aussi '+one(pl.length,'séance','séances')+' du plan ?',[['Oui, retirer',()=>{for(const s of pl)del(s.id)}],['Les garder'],['Annuler',()=>put(x)]]);ask(x.k==='m'?'Matériel supprimé.':'Compétition supprimée.',[['Annuler',()=>put(x)]],8000)},
  nav:v=>{W=+v?W+ +v:monday(nowN());draw()},
  add:v=>{const d=wd(+v),l=S.filter(s=>wd(num(s.date))===d).sort((a,b)=>a.date<b.date?1:-1)[0];open({sport:l?.sport||'course',type:l?.type,date:iso(+v),st:+v<nowN()?'done':'plan'},true,true)},
  edit:v=>{const s=S.find(x=>x.id===v);if(s)open(s,false)},
@@ -711,13 +729,13 @@ const A={
   if(s.st==='done'){const{pv,...q}=s,m={...q,...(pv||{}),st:'plan'};put(m);if(num(m.date)<=nowN())ask('Séance pas faite ?',[['Oui, je l’ai sautée',()=>put({...m,st:'skip'})],['Encore prévue']],8000);return}
   if(num(s.date)>nowN()){const go=()=>A.tick0({...s,date:iso(nowN())});ask('Cette séance est prévue '+fmt(num(s.date),{weekday:'long',day:'numeric',month:'long'})+'. Tu l’as déjà faite ?',[['Oui, aujourd’hui',go],['Non']],9000);return}
   A.tick0(s)},
- tick0:s=>{const m={...s,st:'done',...(s.st==='plan'&&(s.dur||s.dist)?{pv:{dur:s.dur||0,dist:s.dist||0}}:{})};put(m);ask('Bien joué. C’était comme prévu ?',[['Oui'],['Ajuster',()=>open(m,false)]],8000)},
+ tick0:s=>{const m={...s,st:'done',...(s.st==='plan'&&(s.dur||s.dist)?{pv:{dur:s.dur||0,dist:s.dist||0}}:{})};put(m);ask('Séance validée. Conforme au plan ?',[['Oui'],['Ajuster',()=>open(m,false)]],8000)},
  yes:v=>{const p=PR[v];if(p)put(plan(p.last,p.date))},
  all:()=>{for(const p of[...PR])put(plan(p.last,p.date))},
  mod:v=>{const p=PR[v];if(p)open({...strip(p.last),date:p.date,st:'plan',hab:{key:p.key,base:p.sport+'|'+norm(p.type),mon:iso(W)}},true)},
  non:v=>{const p=PR[v],mon=iso(W);if(!p)return;const old=H.find(h=>h.key===p.key);refuse(p.key,mon,p.last);
   ask('Pas cette semaine, noté.',[['Annuler',()=>habit(p.key,{no:old?.no||[]})],['Ne plus jamais la proposer',()=>habit(p.key,{mode:'mute'})]],10000)},
- seed:()=>{for(const[t,d]of[['Tranquille',0],['Fractionné',3],['Sortie longue',6]])habit('course|'+norm(t)+'|'+d,{mode:'pin',p:{sport:'course',type:t}})},
+ seed:()=>{for(const[t,d]of[['Endurance fondamentale',0],['Fractionné',3],['Sortie longue',6]])habit('course|'+norm(t)+'|'+d,{mode:'pin',p:{sport:'course',type:t}})},
  mode:(v,b)=>{const o=detect(S,H,monday(nowN())+7).find(x=>x.key===v);if(o)habit(v,{mode:b.dataset.m,p:strip(o.last),...(b.dataset.m==='pin'?{no:[]}:{})})}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ready)A[b.dataset.a](b.dataset.v,b)});
@@ -759,9 +777,33 @@ $('kf').onsubmit=e=>{e.preventDefault();const k=$('ik').value.trim();if(!/^[\x21
 $('sy').onclick=()=>sync(true);$('sx').onclick=()=>{IC=null;icS();icU();$('ss').textContent='Déconnecté. Tes séances déjà récupérées restent ici.'};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&IC&&Date.now()-(IC.at||0)>6e5)sync()});icU();
 
+/* Calculateur d'allure */
+let CK={s:'course',w:'a'};
+const tm=v=>{v=String(v).trim().toLowerCase().replace(/\s/g,'');let m;if(m=v.match(/^(\d+)h(\d{1,2})?(?:m(?:in)?)?(\d{1,2})?$/))return m[1]*60+(+m[2]||0)+(+m[3]||0)/60;const a=v.replace(',','.').split(':');if(a.length>3||a.some(x=>!/^\d+(\.\d+)?$/.test(x)))return 0;return a.length===3?a[0]*60+ +a[1]+a[2]/60:a.length===2?+a[0]+a[1]/60:+a[0]};
+const hms=m=>{const s=Math.round(m*60),H=Math.floor(s/3600),p=x=>String(x).padStart(2,'0');return(H?H+':'+p(Math.floor(s%3600/60)):Math.floor(s/60))+':'+p(s%60)};
+function calc(){
+ const{s,w}=CK,sw=s==='natation',ve=s==='velo';for(const b of $('csp').children)b.setAttribute('aria-pressed',b.dataset.v===s);for(const b of $('cwh').children){b.setAttribute('aria-pressed',b.dataset.v===w);if(b.dataset.v==='a')b.textContent=ve?'Vitesse':'Allure'}
+ $('kdl').hidden=w==='d';$('ktl').hidden=w==='t';$('kal').hidden=w==='a';$('kdt').textContent='Distance ('+(sw?'m':'km')+')';$('kat').textContent=ve?'Vitesse (km/h)':sw?'Allure (min:s aux 100 m)':'Allure (min:s au km)';
+ const P=sw?[['100 m',100],['400 m',400],['1 500 m',1500],['3 800 m',3800]]:ve?[['40 km',40],['90 km',90],['180 km',180]]:[['1 km',1],['5 km',5],['10 km',10],['Semi',21.0975],['Marathon',42.195]];
+ $('kp').innerHTML=w==='d'?'':P.map(x=>`<button data-d="${x[1]}">${x[0]}</button>`).join('');
+ let d=N('kd')/(sw?1000:1),t=tm($('kt').value),q=ve?(N('ka')?60/N('ka'):0):tm($('ka').value)*(sw?10:1);
+ if(w==='a')q=d&&t?t/d:0;else if(w==='t')t=d*q;else d=q?t/q:0;
+ if(!(d>0&&t>0&&q>0&&isFinite(q))){$('ko').innerHTML='<p class="hint" style="margin-top:14px">Remplis les deux champs, par exemple 50:00 ou 1:45:30.</p>';return}
+ const al=ve?fr((60/q).toFixed(1))+' km/h':sw?hms(q/10)+' /100 m':hms(q)+' /km',D=sw?Math.round(d*1000)+' m':fr(Math.round(d*100)/100)+' km',big={a:al,t:hms(t),d:D}[w],lab={a:ve?'Vitesse moyenne':'Allure moyenne',t:'Temps',d:'Distance'}[w];
+ const T=sw?[.05,.1,.2,.4,.8,1.5,3.8]:ve?[1,5,10,20,40,90,180]:[.2,.4,.8,1,2,5,10,15,21.0975,30,42.195],nm=x=>x===21.0975?'Semi':x===42.195?'Marathon':x<1||sw?Math.round(x*1000)+' m':x+' km';
+ $('ko').innerHTML=`<div class="big"><div><small>${lab}</small><div class="n">${big}</div></div>${ve?'':`<div><small>Vitesse</small><div class="n">${fr((60/q).toFixed(1))} km/h</div></div>`}</div><h3>Temps de passage à cette allure</h3><div class="pas">${T.map(x=>`<div><span>${nm(x)}</span><b>${hms(x*q)}</b></div>`).join('')}</div>`;
+}
+$('csp').onclick=e=>{const v=e.target.dataset.v;if(!v||v===CK.s)return;CK.s=v;const x={course:['10','50:00','5:00'],velo:['40','1:20:00','30'],natation:['1500','30:00','2:00']}[v];$('kd').value=x[0];$('kt').value=x[1];$('ka').value=x[2];calc()};
+$('cwh').onclick=e=>{const v=e.target.dataset.v;if(v){CK.w=v;calc()}};$('kp').onclick=e=>{const v=e.target.dataset.d;if(v){$('kd').value=fr(v);calc()}};
+for(const i of['kd','kt','ka'])$(i).addEventListener('input',calc);calc();
+
 /* Volets */
-const TB=['semaine','objectifs','progres','chrono','reglages'];
-function tab(){const x=location.hash.slice(1),t=TB.includes(x)?x:'semaine';for(const k of TB){$('p-'+k).hidden=k!==t;k===t?$('t-'+k).setAttribute('aria-current','page'):$('t-'+k).removeAttribute('aria-current')}scrollTo(0,0)}
+const TB=['semaine','objectifs','progres','outils','reglages'];
+function tab(){const x=location.hash.slice(1).replace('chrono','outils'),t=TB.includes(x)?x:'semaine';for(const k of TB){$('p-'+k).hidden=k!==t;k===t?$('t-'+k).setAttribute('aria-current','page'):$('t-'+k).removeAttribute('aria-current')}scrollTo(0,0)}
+let SB={};try{SB=JSON.parse(localStorage.getItem('planning-sport-volets')||'{}')||{}}catch{}
+function subs(k){if(k){SB[k.slice(0,2)]=k;try{localStorage.setItem('planning-sport-volets',JSON.stringify(SB))}catch{}}
+ document.querySelectorAll('.sub').forEach(b=>{const B=[...b.children],g=B[0].dataset.sb.slice(0,2),c=B.some(x=>x.dataset.sb===SB[g])?SB[g]:B[0].dataset.sb;for(const x of B){const on=x.dataset.sb===c;x.setAttribute('aria-pressed',on);document.querySelector('[data-sp="'+x.dataset.sb+'"]').hidden=!on}})}
+document.querySelectorAll('.sub').forEach(b=>b.onclick=e=>{const k=e.target.dataset.sb;if(k)subs(k)});subs();
 addEventListener('hashchange',tab);tab();
 /* Démarrage */
 ro.observe($('carnet'));ro.observe($('cond'));
