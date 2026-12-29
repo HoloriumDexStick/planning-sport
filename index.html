@@ -172,6 +172,12 @@ details{border-top:1px solid var(--line);padding-top:6px}summary{cursor:pointer;
   <ol><li>Sur un ordinateur, ouvre Garmin Connect et va dans la liste de toutes tes activités.</li><li>Fais défiler jusqu'à la date voulue, puis clique sur « Exporter au format CSV ».</li><li>Choisis le fichier ici. Tu peux refaire l'import quand tu veux, sans doublon.</li></ol>
   <div class="f3"><label for="gp">Période<select id="gp"><option value="92">3 derniers mois</option><option value="366">12 derniers mois</option><option value="99999">Tout le fichier</option></select></label><label for="gf">Fichier CSV<input id="gf" type="file" accept=".csv,text/csv"></label></div>
   <p id="gs" role="status" style="margin-top:12px"></p><button class="go" id="gi" hidden></button><div id="imp"></div></section></div>
+ <section class="box" id="auto"><h2>Synchro Garmin automatique</h2><div id="aoff"><p class="hint">À chaque ouverture, l'app récupère tes nouvelles séances. Elle passe par Intervals.icu, un service gratuit relié à Garmin Connect.</p>
+  <ol style="margin-top:12px"><li>Crée un compte sur <a href="https://intervals.icu" target="_blank" rel="noopener">intervals.icu</a>.</li><li>Dans ses réglages, relie Garmin Connect et récupère ton historique.</li><li>Tout en bas des réglages, dans « Developer Settings », crée une clé d'API et colle-la ici.</li></ol>
+  <form class="mf" id="kf" novalidate><label for="ik">Clé d'API Intervals.icu<input id="ik" type="password" autocomplete="off"></label><label for="ip">Première récupération<select id="ip"><option value="92">3 derniers mois</option><option value="366">12 derniers mois</option></select></label><button class="go" type="submit">Connecter</button></form>
+  <p class="hint" style="margin-top:10px">La clé reste dans ce navigateur. Elle n'est ni dans la sauvegarde, ni sur GitHub.</p></div>
+  <div id="aon" hidden><div class="row"><button class="go" id="sy">Synchroniser maintenant</button><button id="sx">Déconnecter</button></div></div><p id="ss" role="status" style="margin-top:12px"></p>
+  <p id="acl" hidden>La synchro automatique marche dans la version GitHub de l'app. Ici, utilise l'import par fichier.</p></section>
  <section class="box" id="sauv"><h2>Sauvegarde et transfert</h2><p>Pour garder une copie de tes données ou les passer sur un autre appareil : copie ici, puis colle là-bas. Restaurer ajoute les séances sans effacer les autres.</p>
   <div class="row"><button id="bc">Copier mes données</button><button id="bd" hidden>Télécharger un fichier</button></div>
   <label for="bx" style="display:block;margin-top:14px">Données à restaurer<textarea id="bx" spellcheck="false" placeholder="Colle ici le texte copié"></textarea></label>
@@ -296,6 +302,30 @@ function build(now,ev,d,s,P,step){
  const k=[...Array(b).keys()].filter(i=>!cut(i)).length-1;let j=0,pk=0;
  return L.map((n,i)=>{let v,tag='';if(i>=b){v=pk*(t===2&&i===b?.65:.45);tag='Affûtage'}else{const c=P<=s?P:Math.min(s*1.1**j,k?s+(P-s)*j/k:s);if(cut(i)){v=c*.75;tag='Allégée'}else{v=c;pk=Math.max(pk,v);j++}}return{n,v:rd(v),tag}});
 }
+/* Sport et type d'après l'activité et son titre. */
+function kind(raw,title){
+  const t=flat(raw),w=flat(title)+' '+t;let sport='autre',type='';
+  if(/swim|natation|nage/.test(t)){sport='natation';type=/open|libre/.test(t)?'Eau libre':/techni|educ/.test(w)?'Technique':/fraction|interval/.test(w)?'Fractionné':'Endurance'}
+  else if(/cycl|velo|bik|vtt|ride|gravel/.test(t)){sport='velo';type=/indoor|virtu|interieur|home|salle/.test(t)?'Home trainer':/interval|fraction|pma/.test(w)?'Intervalles':/recup/.test(w)?'Récupération':/long/.test(w)?'Sortie longue':''}
+  else if(/run|course|jogging|tapis|trail/.test(t)){sport='course';type=/trail|sentier/.test(t)?'Trail':/interval|fraction|vma|repet/.test(w)?'Fractionné':/seuil|tempo|threshold/.test(w)?'Seuil':/cote|hill/.test(w)?'Côtes':/long/.test(w)?'Sortie longue':''}
+  else if(/strength|weight|muscu|renfo|force/.test(t)){sport='muscu';type='Full body'}
+  else if(/hiit|highintensity|crossfit|cross training/.test(t)){sport='crossfit';type='WOD'}
+  else type=/hik|randon/.test(t)?'Randonnée':/yoga/.test(t)?'Yoga':/walk|marche/.test(t)?'Marche':(String(raw).trim()||'Autre').slice(0,40);
+  return[sport,type];
+}
+/* Type par défaut : une sortie bien plus longue que la médiane devient « Sortie longue ». */
+function settle(A,hist=[]){
+ for(const[k,d]of[['course','Tranquille'],['velo','Endurance']]){const l=[...A,...hist].filter(x=>x.sport===k&&x.dist>0).map(x=>x.dist).sort((a,b)=>a-b),md=l[l.length>>1]||0;for(const x of A)if(x.sport===k&&!x.type)x.type=l.length>3&&x.dist>=md*1.4?'Sortie longue':d}
+ return A;
+}
+/* Activités d'Intervals.icu, au même format que l'import CSV. */
+function icu(L){
+ const A=[];let empty=0;
+ for(const o of Array.isArray(L)?L:[]){const m=String(o?.start_date_local||'').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)/),sec=+o?.moving_time||+o?.elapsed_time||0;if(!m||!o.type||!sec){empty++;continue}
+  const y=m.slice(1),[sport,type]=kind(o.type,o.name||''),me=+o.distance||0,sw=sport==='natation';
+  A.push({gid:'g'+y.join(''),date:y.slice(0,3).join('-'),time:y[3]+':'+y[4],sport,type,dur:Math.round(sec/60*100)/100,dist:['muscu','crossfit'].includes(sport)?0:sw?Math.round(me):Math.round(me/10)/100,dplus:sw?0:Math.round(+o.total_elevation_gain||0),hr:Math.round(+o.average_heartrate||0),rpe:o.icu_rpe>0?Math.min(5,Math.ceil(o.icu_rpe/2)):0,title:String(o.name||'').slice(0,80)})}
+ return{A,empty};
+}
 /* Lecture d'un export CSV Garmin Connect, en français ou en anglais. */
 function garmin(txt){
  txt=txt.replace(/^\uFEFF/,'');const f=txt.split(/\r?\n/)[0],sep=(f.match(/;/g)||[]).length>(f.match(/,/g)||[]).length?';':f.includes('\t')&&!f.includes(',')?'\t':',';
@@ -309,17 +339,11 @@ function garmin(txt){
  for(const o of R){if(o.length<3)continue;const g=k=>C[k]<0?'':o[C[k]]||'';
   let m=g('date').match(/(\d{4})-(\d\d)-(\d\d)[ T]+(\d\d?):(\d\d)(?::(\d\d))?/),y;if(m)y=m.slice(1);else{m=g('date').match(/(\d\d?)\/(\d\d?)\/(\d{4})[ ,]+(\d\d?):(\d\d)(?::(\d\d))?/);if(m)y=[m[3],m[2],m[1],m[4],m[5],m[6]]}
   const dur=Math.round(du(g('time'))*100)/100;if(!y||+y[1]>12||!dur){bad++;continue}y=y.map(x=>String(x||'0').padStart(2,'0'));
-  const t=flat(g('type')),w=flat(g('title'))+' '+t;let sport='autre',type='';
-  if(/swim|natation|nage/.test(t)){sport='natation';type=/open|libre/.test(t)?'Eau libre':/techni|educ/.test(w)?'Technique':/fraction|interval/.test(w)?'Fractionné':'Endurance'}
-  else if(/cycl|velo|bik|vtt|ride|gravel/.test(t)){sport='velo';type=/indoor|virtu|interieur|home|salle/.test(t)?'Home trainer':/interval|fraction|pma/.test(w)?'Intervalles':/recup/.test(w)?'Récupération':/long/.test(w)?'Sortie longue':''}
-  else if(/run|course|jogging|tapis|trail/.test(t)){sport='course';type=/trail|sentier/.test(t)?'Trail':/interval|fraction|vma|repet/.test(w)?'Fractionné':/seuil|tempo|threshold/.test(w)?'Seuil':/cote|hill/.test(w)?'Côtes':/long/.test(w)?'Sortie longue':''}
-  else if(/strength|muscu|renfo|force/.test(t)){sport='muscu';type='Full body'}
-  else if(/hiit|crossfit|cross training/.test(t)){sport='crossfit';type='WOD'}
-  else type=/hik|randon/.test(t)?'Randonnée':/yoga/.test(t)?'Yoga':(g('type').trim()||'Autre').slice(0,40);
+  const[sport,type]=kind(g('type'),g('title'));
   let dist=nb(g('dist'));if(sport==='natation'&&dist<20)dist*=1000;if(sport==='muscu'||sport==='crossfit')dist=0;
   A.push({gid:'g'+y.join(''),date:y.slice(0,3).join('-'),time:y[3]+':'+y[4],sport,type,dur,dist:Math.round(dist*100)/100,dplus:sport==='natation'?0:Math.round(nb(g('up'))),hr:Math.round(nb(g('hr'))),title:g('title').slice(0,80)});
  }
- for(const [k,d] of [['course','Tranquille'],['velo','Endurance']]){const l=A.filter(x=>x.sport===k).map(x=>x.dist).sort((a,b)=>a-b),md=l[l.length>>1]||0;for(const x of A)if(x.sport===k&&!x.type)x.type=l.length>3&&x.dist>=md*1.4?'Sortie longue':d}
+ settle(A);
  return{A,bad};
 }
 /* Records par sport et par exercice, sur les séances faites. */
@@ -378,8 +402,8 @@ const local=()=>{try{localStorage.setItem(LS,JSON.stringify([...S,...H,...X]))}c
 const load=a=>{S=a.filter(x=>x.k==='s'&&/^\d{4}-\d\d-\d\d$/.test(x.date));H=a.filter(x=>x.k==='h'&&x.key);X=a.filter(x=>['g','p','m','f','z'].includes(x.k)||(x.k==='e'&&/^\d{4}-\d\d-\d\d$/.test(x.date)))};
 const chain={};
 function run(id,f){const p=(chain[id]||Promise.resolve()).then(f).catch(async e=>{if(e?.code==='unavailable'){await new Promise(r=>setTimeout(r,600+Math.random()*600));return f()}throw e}).then(()=>{if($('st').dataset.e){delete $('st').dataset.e;st('')}}).catch(e=>{$('st').dataset.e=1;st(e?.code==='quota_exceeded'?"Espace plein : supprime d'anciennes séances pour continuer.":"La dernière modification n'a pas été enregistrée. Vérifie ta connexion et refais-la.")});chain[id]=p}
-function put(x){const L=x.k==='s'?S:x.k==='h'?H:X,i=L.findIndex(y=>y.id===x.id);i<0?L.push(x):L[i]=x;draw();if(col){const{id,...b}=x;run(id,()=>col.doc(id).set(b))}else local()}
-function del(id){S=S.filter(s=>s.id!==id);X=X.filter(s=>s.id!==id);draw();if(col)run(id,()=>col.doc(id).delete());else local()}
+function put(x){if(x.gid&&IC?.skip?.includes(x.gid)){IC.skip=IC.skip.filter(g=>g!==x.gid);icS()}const L=x.k==='s'?S:x.k==='h'?H:X,i=L.findIndex(y=>y.id===x.id);i<0?L.push(x):L[i]=x;draw();if(col){const{id,...b}=x;run(id,()=>col.doc(id).set(b))}else local()}
+function del(id){const g=S.find(s=>s.id===id)?.gid;if(g&&IC){IC.skip=[...(IC.skip||[]),g].slice(-300);icS()}S=S.filter(s=>s.id!==id);X=X.filter(s=>s.id!==id);draw();if(col)run(id,()=>col.doc(id).delete());else local()}
 const nid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const hid=k=>'h'+[...k].map(c=>/[a-z0-9]/.test(c)?c:'_'+c.charCodeAt(0).toString(16)).join('').slice(0,190);
 const court=s=>[s.time,s.dur&&hm(s.dur),s.dist&&fr(s.dist)+' '+(s.sport==='natation'?'m':'km')].filter(Boolean).join(' · ');
@@ -621,10 +645,11 @@ function gshow(){
 }
 $('gf').onchange=async()=>{const f=$('gf').files[0];if(!f)return;let r;try{r=garmin(await f.text())}catch{r={err:'Ce fichier ne se lit pas.'}}GA=r.A||[];GB=r.bad||0;gshow();if(r.err||!GA.length)$('gs').textContent=r.err||'Aucune activité trouvée dans ce fichier.';$('gf').value=''};
 $('gp').onchange=gshow;$('imp').onchange=e=>{const i=e.target.dataset?.g;if(i!=null){GA.nw[+i].type=e.target.value;GA.nw[+i].man=true}};
-$('gi').onclick=async()=>{if(!ready)return;$('gi').disabled=true;const used=new Set(),L=GA.nw.map(({title,man,...a})=>{
+function merge(N){const used=new Set();return N.map(({title,man,...a})=>{
   const m=S.filter(s=>s.date===a.date&&s.sport===a.sport&&!s.gid&&!used.has(s.id)).sort((x,y)=>(norm(y.type)===norm(a.type))-(norm(x.type)===norm(a.type)))[0];
-  if(m){used.add(m.id);return{...m,...(m.st==='plan'&&(m.dur||m.dist)?{pv:{dur:m.dur||0,dist:m.dist||0}}:{}),gid:a.gid,hr:a.hr,time:a.time,dur:a.dur,dist:a.dist||m.dist||0,dplus:a.dplus||m.dplus||0,...(man?{type:a.type}:{}),st:'done'}}
-  return{...a,k:'s',id:a.gid,rpe:0,note:'',st:'done',gear:gdef(a.sport,a.date)}});
+  if(m){used.add(m.id);return{...m,...(m.st==='plan'&&(m.dur||m.dist)?{pv:{dur:m.dur||0,dist:m.dist||0}}:{}),gid:a.gid,hr:a.hr,time:a.time,dur:a.dur,dist:a.dist||m.dist||0,dplus:a.dplus||m.dplus||0,...(man?{type:a.type}:{}),rpe:a.rpe||m.rpe||0,st:'done'}}
+  return{...a,k:'s',id:a.gid,rpe:a.rpe||0,note:'',st:'done',gear:gdef(a.sport,a.date)}});}
+$('gi').onclick=async()=>{if(!ready)return;$('gi').disabled=true;const L=merge(GA.nw);
  const ok=await bulk(L);$('gi').disabled=false;gshow();if(ok)$('gs').textContent=one(L.length,'activité importée','activités importées')+'.'};
 
 /* Chrono */
@@ -693,6 +718,31 @@ $('br').onclick=()=>restore($('bx').value);
 $('bf').onchange=async()=>{const f=$('bf').files[0];if(f)await restore(await f.text());$('bf').value=''};
 addEventListener('storage',e=>{if(e.key===LS&&!col&&ready){try{load(JSON.parse(e.newValue||'[]'));draw()}catch{}}});
 
+/* Synchro automatique, version hors Claude seulement */
+const IK='planning-sport-icu';let IC=null,syncing=false;try{IC=self.claude?null:JSON.parse(localStorage.getItem(IK)||'null')}catch{}
+const icS=()=>{try{IC?localStorage.setItem(IK,JSON.stringify(IC)):localStorage.removeItem(IK)}catch{}};
+function icU(){const c=!!self.claude;$('acl').hidden=!c;$('aoff').hidden=c||!!IC;$('aon').hidden=c||!IC}
+async function sync(manual){
+ if(!IC||!ready||syncing)return;syncing=true;$('sy').disabled=true;$('ss').textContent='Récupération des séances…';let msg='',bad=false;
+ try{
+  const now=nowN(),from=IC.last?Math.min(num(IC.last)-7,now-7):now-(IC.first||92),c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
+  let q;try{q=await fetch('https://intervals.icu/api/v1/athlete/0/activities?oldest='+iso(from)+'&newest='+iso(now+1),{headers:{Authorization:'Basic '+btoa('API_KEY:'+IC.key)},signal:c.signal})}finally{clearTimeout(t)}
+  if(q.status===401||q.status===403){bad=true;throw'La clé est refusée. Vérifie que tu l’as copiée en entier.'}
+  if(q.status===429)throw'Trop de demandes d’un coup. Réessaie dans quelques minutes.';
+  if(!q.ok)throw'Intervals.icu ne répond pas correctement (erreur '+q.status+'). Réessaie plus tard.';
+  const z=icu(await q.json()),nw=settle(z.A.filter(a=>!S.some(s=>s.gid===a.gid||s.id===a.gid)&&!(IC.skip||[]).includes(a.gid)),S);
+  if(nw.length&&!await bulk(merge(nw)))throw'Les séances n’ont pas pu être enregistrées.';
+  IC.last=iso(now);IC.at=Date.now();icS();
+  msg=nw.length?one(nw.length,'séance récupérée','séances récupérées')+' de Garmin.':'Tout est à jour.';
+  if(z.empty)msg+=' '+one(z.empty,'activité sans détails ignorée','activités sans détails ignorées')+' : relie Garmin directement à Intervals.icu, sans passer par Strava.';
+  if(nw.length&&!manual)ask(msg,[['Voir',()=>{location.hash='semaine'}]],7000);
+ }catch(e){msg=typeof e==='string'?e:'Connexion impossible. Vérifie internet, puis réessaie.'}
+ syncing=false;$('sy').disabled=false;$('ss').textContent=msg;if(bad&&!IC.last){IC=null;icS()}icU();
+}
+$('kf').onsubmit=e=>{e.preventDefault();const k=$('ik').value.trim();if(!/^[\x21-\x7e]{8,200}$/.test(k)){$('ss').textContent='Colle la clé d’API en entier.';return}IC={key:k,first:+$('ip').value,skip:[]};icS();$('ik').value='';icU();sync(true)};
+$('sy').onclick=()=>sync(true);$('sx').onclick=()=>{IC=null;icS();icU();$('ss').textContent='Déconnecté. Tes séances déjà récupérées restent ici.'};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&IC&&Date.now()-(IC.at||0)>6e5)sync()});icU();
+
 /* Volets */
 const TB=['semaine','objectifs','progres','chrono','reglages'];
 function tab(){const x=location.hash.slice(1),t=TB.includes(x)?x:'semaine';for(const k of TB){$('p-'+k).hidden=k!==t;k===t?$('t-'+k).setAttribute('aria-current','page'):$('t-'+k).removeAttribute('aria-current')}scrollTo(0,0)}
@@ -705,7 +755,7 @@ async function start(d){
  let db=null,id=null;
  const slow=setTimeout(()=>st('Tes séances mettent du temps à arriver. La page continue d’essayer.'),10000);
  try{db=await self.claude?.use('db');id=db&&await(await self.claude.use('user'))?.id()}catch{}
- if(!db||!id){clearTimeout(slow);try{load(JSON.parse(localStorage.getItem(LS)||'[]'))}catch{}ready=true;st(self.claude?'Synchronisation indisponible : tes séances restent dans ce navigateur.':S.length?'':'Tes séances sont gardées dans ce navigateur. Pense à les sauvegarder dans Réglages.');draw();back();return}
+ if(!db||!id){clearTimeout(slow);try{load(JSON.parse(localStorage.getItem(LS)||'[]'))}catch{}ready=true;st(self.claude?'Synchronisation indisponible : tes séances restent dans ce navigateur.':S.length?'':'Tes séances sont gardées dans ce navigateur. Pense à les sauvegarder dans Réglages.');draw();back();sync();return}
  col=db.collection('data/users/'+id);
  col.onSnapshot(q=>{load(q.docs.map(x=>({...x.data(),id:x.id})));if(!q.metadata.fromCache){clearTimeout(slow);if(!ready){ready=true;st('')}draw();back()}else draw()},
   ()=>{clearTimeout(slow);ready=false;st('Connexion à tes données perdue. Recharge la page pour continuer.');draw()});
